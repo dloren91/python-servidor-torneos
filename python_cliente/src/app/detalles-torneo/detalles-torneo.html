@@ -1,0 +1,240 @@
+<!-- detalles de un torneo -->
+<!--  Dos columnas: izquierda (imagenes, graficas, cuenta atras)  -->
+<!--  y derecha (datos del torneo y ficha del juego)              -->
+<div class="pagina-detalles">
+
+<a class="enlace-volver" (click)="volver()">VOLVER</a>
+
+<div class="detalles">
+
+    <!-- columna izquierda -->
+    <div class="columna-izquierda">
+
+        <!-- ---------- CARRUSEL DE IMAGENES ---------- -->
+        <div class="carrusel">
+            <!-- se muestra la imagen numero "indice" de la lista -->
+            <img class="portada-detalles"
+            [src]="imagenes()[indice()]"
+            (error)="ponerImagenPorDefecto($event)"
+            >
+            <!-- las flechas y los puntos solo salen si hay mas de una imagen -->
+            @if( imagenes().length > 1 ){
+                <button class="flecha anterior" (click)="anterior()">&#8249;</button>
+                <button class="flecha siguiente" (click)="siguiente()">&#8250;</button>
+                <div class="puntos">
+                    <!-- un punto por imagen; el de la imagen actual se marca como "activo" -->
+                    @for( img of imagenes(); track $index ){
+                        <span class="punto" [class.activo]="$index == indice()" (click)="indice.set($index)"></span>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- ---------- GRAFICAS DE JUGADORES APUNTADOS ---------- -->
+        <div class="estadisticas">
+            <span class="titulo-estadisticas">Jugadores apuntados</span>
+
+            @if( estadisticas().total == 0 ){
+                <!-- si no hay nadie, un mensaje en lugar de graficas vacias -->
+                <div class="sin-jugadores">
+                    Todavía no hay jugadores apuntados a este torneo. ¡Sé el primero!
+                </div>
+            } @else {
+                <!-- tres cifras destacadas -->
+                <div class="cifras">
+                    <div class="cifra">
+                        <span class="numero">{{estadisticas().total}}</span>
+                        <span class="etiqueta">jugadores</span>
+                    </div>
+                    <div class="cifra">
+                        <span class="numero">{{estadisticas().edad_media}}</span>
+                        <span class="etiqueta">edad media</span>
+                    </div>
+                    <div class="cifra">
+                        <span class="numero">{{estadisticas().equipos}}</span>
+                        <span class="etiqueta">equipos</span>
+                    </div>
+                </div>
+
+                <div class="graficas">
+
+                    <!-- grafica circular de edades, dibujada con SVG -->
+                    <div class="grafica">
+                        <span class="subtitulo-grafica">Edades</span>
+                        <div class="grafica-edades">
+                            <svg class="donut" viewBox="0 0 42 42">
+                                <!-- circulo gris de fondo -->
+                                <circle class="fondo-donut" cx="21" cy="21" r="15.915" />
+                                <!-- un circulo por cada tramo de edad; con dasharray y dashoffset
+                                     solo se pinta "su trozo" del borde (los calcula el .ts) -->
+                                @for( t of trozosEdades(); track t.nombre ){
+                                    @if( t.total > 0 ){
+                                        <circle [attr.class]="'trozo ' + t.color" cx="21" cy="21" r="15.915"
+                                            [attr.stroke-dasharray]="t.dash" [attr.stroke-dashoffset]="t.offset" />
+                                    }
+                                }
+                                <!-- numero total en el centro -->
+                                <text class="texto-donut" x="21" y="22.5">{{estadisticas().total}}</text>
+                            </svg>
+                            <!-- leyenda: color, tramo y porcentaje -->
+                            <div class="leyenda">
+                                @for( t of trozosEdades(); track t.nombre ){
+                                    <div class="fila-leyenda">
+                                        <span [attr.class]="'marca ' + t.color"></span>
+                                        <span class="nombre-leyenda">{{t.nombre}}</span>
+                                        <span class="valor-leyenda">{{t.porcentaje}}%</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- grafica de barras de ciudades -->
+                    <div class="grafica">
+                        <span class="subtitulo-grafica">Ciudades</span>
+                        @for( c of estadisticas().ciudades; track c.nombre ){
+                            <div class="fila-barra">
+                                <span class="nombre-barra">{{c.nombre}}</span>
+                                <svg class="barra" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                    <!-- barra gris entera de fondo -->
+                                    <rect class="fondo-barra" x="0" y="0" width="100" height="10" rx="5" />
+                                    <!-- barra de color: su ancho es proporcional a los jugadores de esa ciudad -->
+                                    <rect class="relleno-barra" x="0" y="0" height="10" rx="5"
+                                        [attr.width]="c.total * 100 / maximoCiudades()" />
+                                </svg>
+                                <span class="valor-barra">{{c.total}}</span>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            }
+        </div>
+
+        <!-- ---------- CUENTA ATRAS ---------- -->
+        <!-- si el torneo esta cancelado se le añade la clase "cancelado" (se pinta en rojo) -->
+        <div class="cuenta-atras" [class.cancelado]="torneo().estado == 'Cancelado'">
+            <span class="titulo-cuenta">
+                @if( torneo().estado == "Cancelado" ){ Torneo cancelado }
+                @else if( cuentaAtras().terminado ){ El torneo ya ha empezado }
+                @else { El torneo empieza en }
+            </span>
+            <!-- los numeros solo salen si el torneo no esta cancelado ni ha empezado -->
+            @if( torneo().estado != "Cancelado" && !cuentaAtras().terminado ){
+                <div class="contador">
+                    <div class="unidad"><span class="cifra-cuenta">{{cuentaAtras().dias}}</span><span class="nombre-unidad">días</span></div>
+                    <div class="unidad"><span class="cifra-cuenta">{{cuentaAtras().horas}}</span><span class="nombre-unidad">horas</span></div>
+                    <div class="unidad"><span class="cifra-cuenta">{{cuentaAtras().minutos}}</span><span class="nombre-unidad">minutos</span></div>
+                    <div class="unidad"><span class="cifra-cuenta">{{cuentaAtras().segundos}}</span><span class="nombre-unidad">segundos</span></div>
+                </div>
+            }
+            <span class="fecha-cuenta">{{torneo().fecha}} · {{torneo().ciudad}}</span>
+        </div>
+
+    </div>
+
+    <!-- columna derecha -->
+    <div class="columna-derecha">
+
+        <!-- ---------- DATOS DEL TORNEO ---------- -->
+        <div class="ficha">
+            <!-- etiqueta de estado; data-estado le da su color en el CSS -->
+            <span class="estado" [attr.data-estado]="torneo().estado">{{torneo().estado}}</span>
+            <p class="subtitulo">detalles del torneo seleccionado</p>
+            <div class="juego">
+                {{torneo().juego}}
+            </div>
+
+            <div class="datos">
+                <div class="dato">
+                    <span class="etiqueta">Plataforma</span>
+                    {{torneo().plataforma}}
+                </div>
+                <div class="dato">
+                    <span class="etiqueta">Ciudad</span>
+                    {{torneo().ciudad}}
+                </div>
+                <div class="dato">
+                    <span class="etiqueta">Fecha y hora</span>
+                    {{torneo().fecha}}
+                </div>
+                <div class="dato">
+                    <span class="etiqueta">Inscripción</span>
+                    {{torneo().precio_inscripcion}} euros
+                </div>
+            </div>
+
+            <!-- las notas solo salen si el torneo tiene -->
+            @if( torneo().notas ){
+                <div class="notas">
+                    {{torneo().notas}}
+                </div>
+            }
+
+            <!-- solo se puede apuntar si el torneo esta abierto -->
+            <div class="zona-boton">
+                @if( torneo().estado == "Abierto" ){
+                    <button (click)="registrarReserva(torneo().id)" >APUNTARME AL TORNEO</button>
+                } @else {
+                    <button disabled>INSCRIPCIONES CERRADAS</button>
+                }
+            </div>
+        </div>
+
+        <!-- ---------- FICHA DEL JUEGO ---------- -->
+        <div class="ficha-juego">
+            <span class="titulo-ficha-juego">Ficha del juego</span>
+
+            <!-- icono PEGI con su color oficial (data-pegi lo elige en el CSS) -->
+            @if( torneo().pegi ){
+                <div class="pegi">
+                    <span class="icono-pegi" [attr.data-pegi]="torneo().pegi">{{torneo().pegi}}</span>
+                    <div class="texto-pegi">
+                        <span class="nombre-pegi">PEGI {{torneo().pegi}}</span>
+                        <span class="explicacion-pegi">Recomendado a partir de {{torneo().pegi}} años</span>
+                    </div>
+                </div>
+            }
+
+            <!-- si algun dato no existe, se muestra un guion -->
+            <div class="filas-ficha">
+                <div class="fila-ficha">
+                    <span class="etiqueta">Género</span>
+                    <span class="valor-ficha">{{torneo().genero || "-"}}</span>
+                </div>
+                <div class="fila-ficha">
+                    <span class="etiqueta">Modo de juego</span>
+                    <span class="valor-ficha">{{torneo().modo || "-"}}</span>
+                </div>
+                <div class="fila-ficha">
+                    <span class="etiqueta">Desarrolladora</span>
+                    <span class="valor-ficha">{{torneo().desarrolladora || "-"}}</span>
+                </div>
+            </div>
+
+            <!-- valoracion media que han dado los jugadores al apuntarse -->
+            <div class="valoracion">
+                <span class="etiqueta">Valoración de los jugadores</span>
+                @if( estadisticas().valoraciones > 0 ){
+                    <div class="linea-valoracion">
+                        <span class="nota">{{estadisticas().valoracion_media}}</span>
+                        <div>
+                            <div class="estrellas-media">
+                                <!-- 5 estrellas; se pintan "llenas" tantas como la media redondeada -->
+                                @for( n of [1, 2, 3, 4, 5]; track n ){
+                                    <span class="estrella-media" [class.llena]="n <= estrellasLlenas()">&#9733;</span>
+                                }
+                            </div>
+                            <span class="numero-valoraciones">{{estadisticas().valoraciones}} valoraciones</span>
+                        </div>
+                    </div>
+                } @else {
+                    <span class="sin-valoraciones">Todavía nadie ha valorado este juego</span>
+                }
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</div>

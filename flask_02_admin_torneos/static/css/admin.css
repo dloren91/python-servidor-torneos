@@ -1,0 +1,549 @@
+/*
+   estilos de la zona de administracion (todas las paginas de Flask)
+   Diseño claro y sobrio, pensado para trabajar. Comparte la marca
+   (el rombo, el violeta y las tipografias) con la web publica.
+   Orden: tipografias y colores, cabecera, menu, tarjetas, botones
+   EDITAR/BORRAR y formularios.
+   (pequeño diccionario de CSS en python_cliente/src/styles.css)
+*/
+
+/* TIPOGRAFIAS: archivos de letra dentro del proyecto (static/fonts), funcionan sin internet. Licencia libre OFL */
+@font-face {
+    font-family: "Inter";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url('/static/fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: "Inter";
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url('/static/fonts/inter-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: "Inter";
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: url('/static/fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url('/static/fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: url('/static/fonts/space-grotesk-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url('/static/fonts/space-grotesk-latin-700-normal.woff2') format('woff2');
+}
+
+/* PALETA DE COLORES Y FUENTES: variables que se usan en todo el archivo con var(--nombre) */
+:root {
+    --fondo: #f5f6fa;
+    --superficie: #ffffff;
+    --borde: #e4e6ef;
+    --texto: #161827;
+    --texto-suave: #6b7089;
+    --oscuro: #0b0c15;
+    --acento: #6d4dff;
+    --acento-hover: #5b3cf0;
+    --acento-suave: rgba(109, 77, 255, 0.1);
+    --acento-2: #22d3ee;
+    --verde: #16a34a;
+    --ambar: #d97706;
+    --rojo: #dc2626;
+    --fuente-titulos: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --fuente-texto: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* el ancho de un elemento incluye su relleno y su borde */
+* {
+    box-sizing: border-box;
+}
+
+/* pagina entera: fondo gris muy claro */
+body {
+    margin: 0;
+    font-family: var(--fuente-texto);
+    font-size: 15px;
+    line-height: 1.5;
+    background: var(--fondo);
+    color: var(--texto);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* enlaces: violeta y sin subrayar */
+a {
+    color: var(--acento);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* cabecera */
+
+/* barra oscura de arriba con el titulo */
+.cabecera-admin {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 40px;
+    background: var(--oscuro);
+    color: #ffffff;
+    font-family: var(--fuente-titulos);
+    font-size: 0.95em;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* logotipo: el mismo rombo que la web publica */
+.cabecera-admin::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, var(--acento), var(--acento-2));
+}
+
+/* boton "Salir de Administracion", a la derecha de la cabecera */
+.salir-admin {
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+    padding: 7px 14px;
+    border: 1px solid #2c3050;
+    border-radius: 8px;
+    color: #c3c7dc;
+    font-family: var(--fuente-texto);
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 0;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.salir-admin:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+/* menu */
+
+/* menu de pestañas (Gestionar Torneos / Gestionar Reservas) */
+.menu-admin {
+    display: inline-block;
+    margin: 0 0 0 40px;
+    padding-top: 22px;
+}
+
+.menu-admin a {
+    display: inline-block;
+    padding: 8px 2px 12px 2px;
+    margin-right: 18px;
+    border-bottom: 2px solid transparent;
+    color: var(--texto-suave);
+    font-size: 0.95em;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.menu-admin a:hover {
+    color: var(--texto);
+}
+
+/* la pestaña de la seccion en la que estamos: subrayada en violeta (la clase "activo" la pone menu.html) */
+.menu-admin a.activo {
+    color: var(--texto);
+    border-bottom-color: var(--acento);
+}
+
+/* boton de registrar, en la misma linea que el menu */
+.menu-admin + .menu-admin {
+    margin-left: 8px;
+}
+
+.menu-admin + .menu-admin a {
+    padding: 8px 16px;
+    margin: 0;
+    border: none;
+    border-radius: 8px;
+    background: var(--acento);
+    color: #ffffff;
+    font-size: 0.88em;
+    box-shadow: 0 6px 16px rgba(109, 77, 255, 0.25);
+}
+
+.menu-admin + .menu-admin a:hover {
+    background: var(--acento-hover);
+    color: #ffffff;
+}
+
+.menu-admin + .menu-admin a::before {
+    content: "+ ";
+}
+
+/* titulo de cada pagina ("Listado de torneos:", "Editar torneo..."...) */
+.titulo-seccion {
+    margin: 36px 40px 20px 40px;
+    font-family: var(--fuente-titulos);
+    font-size: 1.7em;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--texto);
+}
+
+/* textos sueltos (bienvenida, "todavia no hay reservas") */
+.texto-admin {
+    margin: 0 40px 24px 40px;
+    color: var(--texto-suave);
+}
+
+/* tarjetas de torneos */
+
+/* cada tarjeta de torneo del listado */
+.torneo {
+    display: inline-block;
+    vertical-align: top;
+    width: 260px;
+    margin: 0 0 24px 40px;
+    padding: 0 18px 18px 18px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    overflow: hidden;
+    color: var(--texto-suave);
+    font-size: 0.9em;
+    line-height: 1.85;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.torneo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(22, 24, 39, 0.08);
+}
+
+.torneo img {
+    display: block;
+    width: calc(100% + 36px);
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 0 -18px 14px -18px;
+    object-fit: cover;
+    background: var(--borde);
+}
+
+/* oculta el salto de linea que hay justo despues de la imagen */
+.torneo img + br {
+    display: none;
+}
+
+/* etiqueta de color con el estado del torneo */
+.badge-estado {
+    display: inline-block;
+    padding: 1px 10px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.badge-estado.abierto {
+    color: var(--verde);
+    background: rgba(22, 163, 74, 0.1);
+}
+
+.badge-estado.completo {
+    color: var(--ambar);
+    background: rgba(217, 119, 6, 0.1);
+}
+
+.badge-estado.cancelado {
+    color: var(--rojo);
+    background: rgba(220, 38, 38, 0.1);
+}
+
+/* tarjetas de reservas */
+
+/* cada tarjeta de reserva */
+.reserva {
+    display: inline-block;
+    vertical-align: top;
+    width: 290px;
+    margin: 0 0 24px 40px;
+    padding: 18px 20px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    color: var(--texto-suave);
+    font-size: 0.9em;
+    line-height: 1.85;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.reserva:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(22, 24, 39, 0.08);
+}
+
+/* franja de color arriba de cada tarjeta */
+.reserva::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--acento), var(--acento-2));
+}
+
+/* botones EDITAR / BORRAR */
+
+/* fila de botones EDITAR y BORRAR al final de cada tarjeta */
+.acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borde);
+}
+
+/* cada boton: ocupan lo mismo (flex 1) y van en mayusculas */
+.acciones a {
+    flex: 1;
+    padding: 7px 0;
+    text-align: center;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    color: var(--texto);
+    font-size: 0.82em;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.acciones a:hover {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: #ffffff;
+}
+
+/* el boton BORRAR va en rojo para que se distinga */
+a.borrar {
+    color: var(--rojo);
+}
+
+.acciones a.borrar:hover {
+    background: var(--rojo);
+    border-color: var(--rojo);
+    color: #ffffff;
+}
+
+/* formularios (registrar y editar) */
+
+/* recuadro rojo con el mensaje de error de un formulario */
+.error {
+    max-width: 1100px;
+    margin: 0 auto 16px auto;
+    padding: 12px 16px;
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    border-radius: 10px;
+    background: rgba(220, 38, 38, 0.06);
+    color: var(--rojo);
+    font-weight: 600;
+}
+
+/* FORMULARIOS: tarjeta blanca centrada, con los campos en dos columnas (grid) */
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto 48px auto;
+    padding: 36px 40px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(22, 24, 39, 0.06);
+}
+
+/* separacion entre campos */
+form div {
+    margin-bottom: 20px;
+}
+
+/* imagenes, subida de archivos, notas y botones ocupan todo el ancho */
+form > div:has(img),
+form > div:has(.galeria-admin),
+form > div:has(input[type="file"]),
+form > div:has(textarea),
+form > button,
+form > .cancelar {
+    grid-column: 1 / -1;
+}
+
+/* nombre de cada campo, en pequeño y mayusculas */
+form label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--texto-suave);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* cajas de texto, desplegables y areas de texto */
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 11px 14px;
+    background: #fbfbfd;
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95em;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* el campo en el que se esta escribiendo se marca en violeta */
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: var(--acento);
+    box-shadow: 0 0 0 3px rgba(109, 77, 255, 0.15);
+}
+
+/* campos para subir imagenes: borde discontinuo para que se vea que se "suelta" algo */
+form input[type="file"] {
+    padding: 14px;
+    border-style: dashed;
+    background: var(--acento-suave);
+    cursor: pointer;
+}
+
+/* boton de guardar */
+form button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    background: var(--acento);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-family: var(--fuente-titulos);
+    font-size: 1em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(109, 77, 255, 0.25);
+    transition: background 0.2s;
+}
+
+form button:hover {
+    background: var(--acento-hover);
+}
+
+/* enlace "cancelar" debajo del boton de guardar */
+.cancelar {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+.cancelar:hover {
+    color: var(--texto);
+}
+
+/* portada del torneo en el formulario de editar */
+.portada-actual {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: var(--borde);
+}
+
+/* miniaturas de las imagenes del carrusel, una al lado de otra */
+.galeria-admin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.imagen-galeria {
+    width: 180px;
+    margin-bottom: 0 !important;
+    text-align: center;
+}
+
+.imagen-galeria img {
+    display: block;
+    width: 180px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 6px;
+}
+
+.imagen-galeria a {
+    font-size: 0.8em;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* texto gris cuando no hay imagenes en el carrusel */
+.sin-datos {
+    color: var(--texto-suave);
+    font-size: 0.9em;
+}
+
+/* en las paginas con formulario el titulo va centrado con el formulario */
+body:has(form) .titulo-seccion {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* pagina de login */
+
+/* el formulario de la contraseña es pequeño y de una sola columna
+   (los demas formularios son anchos y de dos columnas) */
+.formulario-login {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+}
+
+/* el titulo y el error se centran con el formulario */
+.pagina-login .titulo-seccion,
+.pagina-login .error {
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* en la tarjeta de torneo caben 3 botones: ver reservas, editar y borrar */
+.torneo .acciones a {
+    font-size: 0.72em;
+}

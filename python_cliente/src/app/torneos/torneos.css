@@ -1,0 +1,220 @@
+/*
+   estilos del listado de torneos
+*/
+
+/* cabecera grande de la pagina (centrada y con un ancho maximo) */
+.hero{
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 64px 40px 36px 40px;
+}
+/* etiqueta pequeña con forma de pastilla ("Temporada 2027") */
+.eyebrow{
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 12px;
+    border: 1px solid rgba(124, 92, 255, 0.45);
+    border-radius: 999px;
+    background: rgba(124, 92, 255, 0.12);
+    color: #c4b5fd;
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+/* titulo grande "Proximos torneos": el texto se rellena con un degradado (background-clip: text) */
+.subtitulo{
+    margin: 0 0 10px 0;
+    font-family: var(--fuente-titulos);
+    font-size: 3.2em;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #ffffff 30%, #b9a8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+/* frase de debajo del titulo */
+.intro{
+    color: var(--texto-suave);
+    font-size: 1.1em;
+}
+/* cuadricula de tarjetas: caben tantas columnas como quepan de al menos 270px */
+.listado{
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px 64px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 24px;
+}
+/* cada tarjeta de torneo */
+.tarjeta{
+    display: flex;
+    flex-direction: column;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+/* al pasar el raton, la tarjeta sube un poco y brilla */
+.tarjeta:hover{
+    transform: translateY(-4px);
+    border-color: rgba(124, 92, 255, 0.6);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(124, 92, 255, 0.25);
+}
+/* caja de la imagen; overflow hidden recorta el zoom de la imagen */
+.zona-portada{
+    position: relative;
+    overflow: hidden;
+}
+/* la imagen: aspect-ratio 16/9 la deja siempre apaisada; object-fit cover la recorta sin deformarla */
+.portada-listado{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--superficie-2);
+    transition: transform 0.4s;
+}
+/* zoom suave de la imagen al pasar el raton por la tarjeta */
+.tarjeta:hover .portada-listado{
+    transform: scale(1.05);
+}
+/* degradado para fundir la imagen con la tarjeta */
+/* degradado sobre la parte de abajo de la imagen para fundirla con la tarjeta */
+.zona-portada::after{
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 45%;
+    background: linear-gradient(transparent, var(--superficie));
+    pointer-events: none;
+}
+/* etiqueta de estado encima de la imagen (arriba a la izquierda) */
+.estado-tarjeta{
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(11, 12, 21, 0.75);
+    backdrop-filter: blur(6px);
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+/* un color por estado, usando el atributo data-estado del HTML */
+.estado-tarjeta[data-estado="Abierto"]{ color: var(--verde); }
+.estado-tarjeta[data-estado="Completo"]{ color: var(--ambar); }
+.estado-tarjeta[data-estado="Cancelado"]{ color: var(--rojo); }
+/* puntito de color delante del texto del estado */
+.estado-tarjeta::before{
+    content: "● ";
+}
+/* zona de texto de la tarjeta (en columna) */
+.cuerpo-tarjeta{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+    padding: 4px 20px 20px 20px;
+}
+/* plataforma en mayusculas y color cian */
+.plataforma{
+    color: var(--acento-2);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+/* nombre del juego, grande */
+.juego-tarjeta{
+    margin-bottom: 8px;
+    font-family: var(--fuente-titulos);
+    font-size: 1.3em;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--texto);
+}
+/* ciudad y fecha, en gris */
+.dato{
+    color: var(--texto-suave);
+    font-size: 0.9em;
+}
+/* fila de abajo: precio a la izquierda y boton a la derecha */
+.pie-tarjeta{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 16px;
+}
+/* precio de inscripcion */
+.precio{
+    font-family: var(--fuente-titulos);
+    font-size: 1.25em;
+    font-weight: 700;
+    color: var(--texto);
+}
+/* boton "VER DETALLES" */
+.enlace-detalles{
+    padding: 9px 16px;
+    border-radius: 8px;
+    background: var(--acento);
+    color: #ffffff;
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+/* al pasar el raton, el boton brilla */
+.enlace-detalles:hover{
+    background: var(--acento-hover);
+    box-shadow: 0 0 18px rgba(124, 92, 255, 0.55);
+}
+/* MOVIL: en pantallas estrechas (menos de 700px) se reducen margenes y tamaños */
+@media (max-width: 700px){
+    .hero{ padding: 40px 20px 24px 20px; }
+    .subtitulo{ font-size: 2.3em; }
+    .listado{ padding: 0 20px 40px 20px; }
+}
+
+/* buscador */
+
+/* caja de buscar, alineada con el listado */
+.buscador{
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px 28px 40px;
+}
+.buscador input{
+    width: 100%;
+    max-width: 460px;
+    padding: 13px 18px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--superficie);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 0.95em;
+}
+/* al escribir, el borde se pone violeta */
+.buscador input:focus{
+    outline: none;
+    border-color: var(--acento);
+    box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.25);
+}
+/* mensaje cuando no se encuentra nada */
+.sin-resultados{
+    grid-column: 1 / -1;
+    color: var(--texto-suave);
+}
+@media (max-width: 700px){
+    .buscador{ padding: 0 20px 20px 20px; }
+}

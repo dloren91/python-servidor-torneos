@@ -1,0 +1,29 @@
+{#
+   pagina de bienvenida de la administracion  (ruta /admin)
+   COMO FUNCIONAN ESTAS PLANTILLAS (Jinja):
+     {{ variable }}           -> escribe el valor de una variable que manda Flask
+     {% if ... %} {% endif %} -> muestra un trozo solo si se cumple una condicion
+     {% for x in lista %}     -> repite un trozo por cada elemento de la lista
+     {% include "menu.html" %}-> pega aqui el contenido de otro archivo
+     llave + almohadilla      -> comentario como este (no llega al navegador)
+#}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Torneos</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+
+    {% include "menu.html" %}
+
+    <div class="titulo-seccion">Bienvenido a la administración</div>
+    <div class="texto-admin">
+        Elige en el menú qué quieres gestionar: los torneos (con sus imágenes)
+        o las reservas que hacen los jugadores desde la web.
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+{#
+   formulario para editar una reserva  (ruta /editar-reserva?id=3)
+   Al enviarlo va a /guardar-cambios-reserva (POST).
+   Flask le manda:
+     r       -> los datos de la reserva
+     torneos -> todos los torneos (para el desplegable "cambiar de torneo")
+     error   -> el texto del error (solo si lo hubo)
+#}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Torneos</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+
+<body>
+
+    {% include "menu.html" %}
+
+    <div class="titulo-seccion">Editar reserva de {{r.nombre}}</div>
+
+    {% if error %}
+    <div class="error"> 
+        {{error}}
+    </div>
+    {% endif %}
+
+    <form action="/guardar-cambios-reserva" method="POST">
+
+        {# campo oculto: envia la id para que Flask sepa que reserva cambiar #}
+        <input type="hidden" name="id" value="{{r.id}}">
+
+        <div>
+            <label for="id_torneo">Torneo *</label>
+            <select id="id_torneo" name="id_torneo">
+                {# un option por torneo; se marca "selected" el torneo actual de la reserva #}
+                {% for t in torneos %}
+                <option value="{{t.id}}" {% if r.id_torneo|string == t.id|string %}selected{% endif %}>{{t.juego}} - {{t.ciudad}} ({{t.fecha|fecha}})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" required value="{{r.nombre or ''}}">
+        </div>
+
+        <div>
+            <label for="apellidos">Apellidos *</label>
+            <input type="text" id="apellidos" name="apellidos" required value="{{r.apellidos or ''}}">
+        </div>
+
+        <div>
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required value="{{r.email or ''}}">
+        </div>
+
+        <div>
+            <label for="telefono">Teléfono *</label>
+            <input type="text" id="telefono" name="telefono" required value="{{r.telefono or ''}}">
+        </div>
+
+        <div>
+            <label for="nick">Nick de jugador *</label>
+            <input type="text" id="nick" name="nick" required value="{{r.nick or ''}}">
+        </div>
+
+        <div>
+            <label for="equipo">Equipo *</label>
+            <input type="text" id="equipo" name="equipo" required value="{{r.equipo or ''}}">
+        </div>
+
+        <div>
+            <label for="edad">Edad *</label>
+            <input type="number" id="edad" name="edad" min="12" max="99" required value="{{r.edad or ''}}">
+        </div>
+
+        <div>
+            <label for="ciudad">Ciudad *</label>
+            <input type="text" id="ciudad" name="ciudad" required value="{{r.ciudad or ''}}">
+        </div>
+
+        <div>
+            <label for="valoracion">Valoración del juego *</label>
+            <select id="valoracion" name="valoracion">
+                {% for v in ["1", "2", "3", "4", "5"] %}
+                <option value="{{v}}" {% if r.valoracion|string == v %}selected{% endif %}>{{ "★" * (v|int) }}{{ "☆" * (5 - v|int) }}  ({{v}} de 5)</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit">Guardar cambios</button>
+        <a class="cancelar" href="listar-reservas">cancelar</a>
+    </form>
+
+</body>
+
+</html>

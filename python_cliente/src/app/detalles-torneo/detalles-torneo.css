@@ -1,0 +1,602 @@
+/*
+   estilos de la pagina de detalles de un torneo
+   Esta organizado por zonas, en el mismo orden que el HTML:
+     1. pagina y columnas      2. carrusel        3. ficha del torneo
+     4. graficas               5. ficha del juego 6. cuenta atras
+   (el diccionario de CSS esta en src/styles.css)
+*/
+
+/* 1. PAGINA: contenedor centrado con ancho maximo */
+.pagina-detalles{
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 40px 64px 40px;
+}
+/* enlace para volver al listado */
+.enlace-volver{
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--texto-suave);
+    font-size: 0.82em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.enlace-volver::before{
+    content: "← ";
+}
+.enlace-volver:hover{
+    color: var(--texto);
+}
+/* dos columnas: la izquierda un poco mas ancha (1.45 partes) que la derecha (1 parte) */
+.detalles{
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 32px;
+    align-items: stretch; /* las dos columnas miden lo mismo */
+}
+
+/* carrusel de imagenes */
+/* 2. CARRUSEL: caja de la imagen. position relative permite colocar flechas y puntos encima */
+.carrusel{
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: var(--superficie);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+/* la imagen ocupa todo el ancho y se recorta sin deformarse */
+.portada-detalles{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+/* botones redondos de las flechas, centrados en vertical sobre la imagen */
+.flecha{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    background: rgba(11, 12, 21, 0.55);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 1.7em;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+.flecha:hover{
+    background: var(--acento);
+    border-color: var(--acento);
+}
+/* flecha izquierda */
+.anterior{
+    left: 16px;
+}
+/* flecha derecha */
+.siguiente{
+    right: 16px;
+}
+/* fila de puntos abajo de la imagen */
+.puntos{
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+/* cada punto */
+.punto{
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: width 0.25s, background 0.25s;
+}
+/* el punto de la imagen que se esta viendo: mas largo y blanco */
+.punto.activo{
+    width: 24px;
+    background: #ffffff;
+}
+
+/* ficha con los datos */
+/* 3. FICHA DEL TORNEO: tarjeta de la derecha */
+.ficha{
+    padding: 32px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+}
+/* etiqueta de estado (Abierto / Completo / Cancelado) */
+.estado{
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.06);
+}
+.estado::before{
+    content: "● ";
+}
+/* un color para cada estado */
+.estado[data-estado="Abierto"]{ color: var(--verde); background: rgba(34, 197, 94, 0.12); }
+.estado[data-estado="Completo"]{ color: var(--ambar); background: rgba(245, 158, 11, 0.12); }
+.estado[data-estado="Cancelado"]{ color: var(--rojo); background: rgba(239, 68, 68, 0.12); }
+/* texto pequeño cian "detalles del torneo seleccionado" */
+.subtitulo{
+    margin: 0 0 4px 0;
+    color: var(--acento-2);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+/* nombre del juego, grande */
+.juego{
+    margin-bottom: 24px;
+    font-family: var(--fuente-titulos);
+    font-size: 2.2em;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+/* los 4 datos en una cuadricula de 2 columnas */
+.datos{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+/* cada recuadro de dato */
+.dato{
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px;
+    background: var(--superficie-2);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    font-weight: 600;
+}
+/* el nombre del dato (PLATAFORMA, CIUDAD...) en pequeño y gris */
+.etiqueta{
+    margin-bottom: 2px;
+    color: var(--texto-suave);
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+/* notas del torneo con una raya de color a la izquierda */
+.notas{
+    margin-bottom: 24px;
+    padding-left: 14px;
+    border-left: 3px solid var(--acento);
+    color: var(--texto-suave);
+}
+/* boton "APUNTARME AL TORNEO" con degradado */
+.zona-boton button{
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--acento), #9b6bff);
+    color: #ffffff;
+    font-family: var(--fuente-titulos);
+    font-size: 1em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.zona-boton button:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(124, 92, 255, 0.5);
+}
+/* boton desactivado (torneo cerrado): gris y sin efectos */
+.zona-boton button:disabled{
+    background: var(--superficie-2);
+    color: var(--texto-suave);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+/* MOVIL / TABLET: con menos de 900px las dos columnas pasan a ser una */
+@media (max-width: 900px){
+    .pagina-detalles{ padding: 24px 20px 40px 20px; }
+    .detalles{ grid-template-columns: 1fr; }
+}
+
+/* graficas de jugadores apuntados */
+.columna-izquierda{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+/* 4. GRAFICAS: tarjeta "Jugadores apuntados" */
+.estadisticas{
+    padding: 28px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+}
+.titulo-estadisticas{
+    display: block;
+    margin-bottom: 20px;
+    font-family: var(--fuente-titulos);
+    font-size: 1.3em;
+    font-weight: 700;
+}
+.sin-jugadores{
+    padding: 18px;
+    border: 1px dashed var(--borde);
+    border-radius: 10px;
+    color: var(--texto-suave);
+    text-align: center;
+}
+/* las tres cifras destacadas en 3 columnas iguales */
+.cifras{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.cifra{
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px;
+    background: var(--superficie-2);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+/* el numero grande, relleno con un degradado */
+.numero{
+    font-family: var(--fuente-titulos);
+    font-size: 1.8em;
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #ffffff, #b9a8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.cifra .etiqueta{
+    margin: 4px 0 0 0;
+}
+/* las dos graficas una al lado de la otra */
+.graficas{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+.subtitulo-grafica{
+    display: block;
+    margin-bottom: 14px;
+    color: var(--texto-suave);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* grafica circular (donut) */
+.grafica-edades{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+/* grafica circular: tamaño fijo de 120px */
+.donut{
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+/* circulo de fondo (en SVG el color del borde se llama stroke) */
+.fondo-donut{
+    fill: none;
+    stroke: var(--superficie-2);
+    stroke-width: 6;
+}
+/* cada trozo de color de la grafica circular */
+.trozo{
+    fill: none;
+    stroke-width: 6;
+}
+.texto-donut{
+    fill: var(--texto);
+    font-family: var(--fuente-titulos);
+    font-size: 7px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+/* leyenda de la grafica circular */
+.leyenda{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    font-size: 0.85em;
+}
+.fila-leyenda{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.marca{
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+.nombre-leyenda{
+    flex: 1;
+    color: var(--texto-suave);
+}
+.valor-leyenda{
+    font-weight: 600;
+}
+/* colores de cada tramo de edad */
+/* colores de cada tramo de edad (el mismo color en el trozo y en su marca de la leyenda) */
+.trozo.color-0{ stroke: var(--acento-2); }
+.trozo.color-1{ stroke: var(--acento); }
+.trozo.color-2{ stroke: var(--verde); }
+.trozo.color-3{ stroke: var(--ambar); }
+.marca.color-0{ background: var(--acento-2); }
+.marca.color-1{ background: var(--acento); }
+.marca.color-2{ background: var(--verde); }
+.marca.color-3{ background: var(--ambar); }
+
+/* grafica de barras (ciudades) */
+/* cada fila de la grafica de barras: nombre | barra | numero */
+.fila-barra{
+    display: grid;
+    grid-template-columns: 90px 1fr 24px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.85em;
+}
+.nombre-barra{
+    overflow: hidden;
+    color: var(--texto-suave);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+/* la barra (es un SVG que ocupa todo el hueco) */
+.barra{
+    width: 100%;
+    height: 10px;
+}
+.fondo-barra{
+    fill: var(--superficie-2);
+}
+/* la parte de color de la barra (su ancho lo pone el .ts) */
+.relleno-barra{
+    fill: var(--acento);
+}
+.valor-barra{
+    font-weight: 600;
+    text-align: right;
+}
+/* pantallas medianas: las dos graficas una debajo de otra */
+@media (max-width: 1100px){
+    .graficas{ grid-template-columns: 1fr; }
+}
+
+/* ficha del juego */
+.columna-derecha{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+/* 5. FICHA DEL JUEGO: tarjeta de la derecha, abajo */
+.ficha-juego{
+    padding: 28px 32px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+}
+.titulo-ficha-juego{
+    display: block;
+    margin-bottom: 20px;
+    font-family: var(--fuente-titulos);
+    font-size: 1.3em;
+    font-weight: 700;
+}
+.pegi{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: var(--superficie-2);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+/* icono con los colores oficiales de PEGI */
+/* icono PEGI: cuadrado con borde blanco, como el oficial */
+.icono-pegi{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 60px;
+    flex-shrink: 0;
+    border: 3px solid #ffffff;
+    border-radius: 6px;
+    color: #ffffff;
+    font-family: var(--fuente-titulos);
+    font-size: 1.6em;
+    font-weight: 700;
+    background: #9ca3af;
+}
+/* colores oficiales de PEGI: verde (3 y 7), naranja (12 y 16) y rojo (18) */
+.icono-pegi[data-pegi="3"],
+.icono-pegi[data-pegi="7"]{ background: #7bb43a; }
+.icono-pegi[data-pegi="12"],
+.icono-pegi[data-pegi="16"]{ background: #f39200; }
+.icono-pegi[data-pegi="18"]{ background: #e3000f; }
+.texto-pegi{
+    display: flex;
+    flex-direction: column;
+}
+.nombre-pegi{
+    font-family: var(--fuente-titulos);
+    font-size: 1.1em;
+    font-weight: 700;
+}
+.explicacion-pegi{
+    color: var(--texto-suave);
+    font-size: 0.9em;
+}
+.filas-ficha{
+    margin-bottom: 20px;
+}
+/* cada fila: dato a la izquierda y valor a la derecha */
+.fila-ficha{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--borde);
+}
+.fila-ficha .etiqueta{
+    margin: 0;
+}
+.valor-ficha{
+    font-weight: 600;
+    text-align: right;
+}
+.valoracion .etiqueta{
+    display: block;
+    margin-bottom: 10px;
+}
+.linea-valoracion{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.nota{
+    font-family: var(--fuente-titulos);
+    font-size: 2.4em;
+    font-weight: 700;
+    line-height: 1;
+}
+.estrellas-media{
+    display: flex;
+    gap: 2px;
+    font-size: 1.25em;
+    line-height: 1.2;
+}
+/* estrellas de la valoracion: grises... */
+.estrella-media{
+    color: #3a3f5f;
+}
+/* ...y amarillas las que estan "llenas" */
+.estrella-media.llena{
+    color: var(--ambar);
+}
+.numero-valoraciones,
+.sin-valoraciones{
+    color: var(--texto-suave);
+    font-size: 0.85em;
+}
+
+/* la ultima tarjeta de cada columna se estira para que acaben a la misma altura */
+.columna-izquierda > :last-child,
+.columna-derecha > :last-child{
+    flex: 1;
+}
+
+/* cuenta atras */
+/* 6. CUENTA ATRAS: tarjeta con dos brillos de color de fondo */
+.cuenta-atras{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 26px 28px;
+    border: 1px solid rgba(124, 92, 255, 0.35);
+    border-radius: 16px;
+    background:
+        radial-gradient(ellipse at top right, rgba(34, 211, 238, 0.12), transparent 60%),
+        radial-gradient(ellipse at bottom left, rgba(124, 92, 255, 0.2), transparent 60%),
+        var(--superficie);
+}
+.titulo-cuenta{
+    color: var(--acento-2);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+/* los 4 recuadros (dias, horas, minutos, segundos) en 4 columnas */
+.contador{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+.unidad{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 8px;
+    background: rgba(11, 12, 21, 0.5);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+/* numeros de la cuenta atras. tabular-nums hace que todas las cifras midan lo mismo y no "bailen" al cambiar */
+.cifra-cuenta{
+    font-family: var(--fuente-titulos);
+    font-size: 2.2em;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+.nombre-unidad{
+    color: var(--texto-suave);
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.fecha-cuenta{
+    color: var(--texto-suave);
+    font-size: 0.9em;
+}
+/* torneo cancelado: el aviso en rojo y grande */
+/* torneo cancelado: la tarjeta en rojo */
+.cuenta-atras.cancelado{
+    border-color: rgba(239, 68, 68, 0.35);
+    background:
+        radial-gradient(ellipse at bottom left, rgba(239, 68, 68, 0.14), transparent 60%),
+        var(--superficie);
+}
+.cuenta-atras.cancelado .titulo-cuenta{
+    color: var(--rojo);
+    font-family: var(--fuente-titulos);
+    font-size: 1.6em;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+/* MOVIL: las tarjetas ya no se estiran (cada una mide lo que necesita) */
+@media (max-width: 900px){
+    .columna-izquierda > :last-child,
+    .columna-derecha > :last-child{ flex: none; }
+}

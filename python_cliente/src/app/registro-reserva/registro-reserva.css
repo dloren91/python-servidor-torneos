@@ -1,0 +1,232 @@
+/*
+   estilos del formulario de reserva
+*/
+
+/* contenedor de la pagina, centrado */
+.pagina-reserva{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 40px 64px 40px;
+}
+/* enlace "VOLVER" */
+.enlace-volver{
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--texto-suave);
+    font-size: 0.82em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+/* flecha delante del texto, añadida desde el CSS */
+.enlace-volver::before{
+    content: "← ";
+}
+.enlace-volver:hover{
+    color: var(--texto);
+}
+/* la tarjeta del formulario */
+.formulario-reserva{
+    padding: 36px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+/* etiqueta pequeña "Inscripcion" */
+.eyebrow{
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border: 1px solid rgba(124, 92, 255, 0.45);
+    border-radius: 999px;
+    background: rgba(124, 92, 255, 0.12);
+    color: #c4b5fd;
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+/* titulo del formulario */
+p{
+    margin: 0 0 6px 0;
+    font-family: var(--fuente-titulos);
+    font-size: 1.8em;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+}
+/* linea con el juego, la ciudad y la fecha del torneo */
+.torneo-reserva{
+    display: block;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--borde);
+    color: var(--acento-2);
+    font-weight: 600;
+}
+/* los 8 campos en dos columnas */
+.campos{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+    margin-bottom: 24px;
+}
+/* cada etiqueta con su input debajo (en columna) */
+label{
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: var(--texto-suave);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+/* las cajas de texto */
+input{
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--superficie-2);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    color: var(--texto);
+    font-family: var(--fuente-texto);
+    font-size: 1.3em;
+    letter-spacing: 0;
+    text-transform: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* el texto de ejemplo dentro de las cajas */
+input::placeholder{
+    color: #5c6283;
+}
+/* la caja en la que se esta escribiendo se marca con el color de la marca */
+input:focus{
+    outline: none;
+    border-color: var(--acento);
+    box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.25);
+}
+/* boton grande "REGISTRAR RESERVA" */
+.boton-reservar{
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--acento), #9b6bff);
+    color: #ffffff;
+    font-family: var(--fuente-titulos);
+    font-size: 1em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.boton-reservar:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(124, 92, 255, 0.5);
+}
+/* MOVIL: los campos pasan a una sola columna */
+@media (max-width: 700px){
+    .pagina-reserva{ padding: 24px 20px 40px 20px; }
+    .campos{ grid-template-columns: 1fr; }
+}
+
+/* valoracion con estrellas */
+/* recuadro de las estrellas */
+.zona-valoracion{
+    margin-bottom: 20px;
+    padding: 18px 20px;
+    background: var(--superficie-2);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+.titulo-valoracion{
+    display: block;
+    margin-bottom: 8px;
+    color: var(--texto-suave);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.estrellas{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+/* cada estrella: es un boton sin fondo ni borde */
+.estrella{
+    padding: 0 2px;
+    border: none;
+    background: none;
+    color: #3a3f5f;
+    font-size: 2em;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s, transform 0.15s;
+}
+.estrella:hover{
+    transform: scale(1.15);
+}
+/* estrellas elegidas: amarillas */
+.estrella.activa{
+    color: var(--ambar);
+}
+.texto-valoracion{
+    margin-left: 10px;
+    color: var(--texto-suave);
+    font-size: 0.9em;
+}
+/* aviso amarillo de la edad minima PEGI */
+.aviso-pegi{
+    display: block;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.08);
+    color: #fcd34d;
+    font-size: 0.9em;
+}
+
+/* pago con Stripe */
+
+/* recuadro con el precio y la tarjeta de prueba */
+.zona-pago{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--superficie-2);
+}
+
+/* "Inscripcion: 12 €" */
+.importe{
+    font-family: var(--fuente-titulos);
+    font-size: 1.1em;
+}
+.importe strong{
+    color: var(--acento-2);
+}
+
+/* texto pequeño con la tarjeta de prueba */
+.nota-pago{
+    color: var(--texto-suave);
+    font-size: 0.85em;
+}
+.nota-pago strong{
+    color: var(--texto);
+}
+
+/* el boton se ve apagado mientras espera al servidor */
+.boton-reservar:disabled{
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}

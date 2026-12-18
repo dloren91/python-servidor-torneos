@@ -1,0 +1,38 @@
+{#
+   pagina de gracias  (ruta /gracias)
+   Stripe manda aqui al usuario despues de pagar.
+   Flask le manda: reserva y torneo -> para mostrar el resguardo
+#}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gracias</title>
+    <link rel="stylesheet" href="/static/css/pago.css">
+</head>
+<body>
+
+    <div class="ticket">
+        <div class="icono-ok">✓</div>
+        <div class="titulo">Gracias por apuntarte al torneo</div>
+        <div class="datos">
+            nick: {{reserva.nick}} <br>
+            torneo: {{torneo.juego}} <br>
+            ciudad: {{torneo.ciudad}} <br>
+            fecha: {{torneo.fecha|fecha}} <br>
+            importe: {{torneo.precio_inscripcion}} € <br>
+            nº reserva: {{reserva.id}}
+        </div>
+        <div class="nota">Pago de prueba con Stripe: no se ha cobrado dinero real.</div>
+        <a class="boton" href="/">VOLVER A LOS TORNEOS</a>
+    </div>
+
+    {# confeti, igual que en el ejemplo de clase #}
+    <script src="https://cdn.jsdelivr.net/npm/@hiseb/confetti@2.2.0/dist/confetti.min.js"></script>
+    <script>
+        confetti();
+    </script>
+
+</body>
+</html>

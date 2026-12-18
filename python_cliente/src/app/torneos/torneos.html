@@ -1,0 +1,51 @@
+<!-- listado de torneos -->
+
+<!-- cabecera grande de la pagina -->
+<div class="hero">
+    <span class="eyebrow">Temporada 2027</span>
+    <p class="subtitulo">Próximos torneos</p>
+    <span class="intro">Elige tu juego, apúntate y demuestra lo que vales.</span>
+</div>
+
+<!-- BUSCADOR: (input) llama a buscar() cada vez que se escribe una letra -->
+<div class="buscador">
+    <input type="search" placeholder="Buscar por juego, ciudad o plataforma..." (input)="buscar($event)">
+</div>
+
+<div class="listado">
+<!-- @for repite la tarjeta una vez por cada torneo (de la lista ya filtrada por el buscador).
+     "track t.id" ayuda a Angular a no repintar de mas -->
+@for( t of torneosFiltrados(); track t.id){
+    <div class="tarjeta">
+
+        <!-- portada + etiqueta de estado encima -->
+        <div class="zona-portada">
+            <img class="portada-listado"
+            [src]="servicioTorneos.urlPortada(t.id)"
+            (error)="ponerImagenPorDefecto($event)"
+            >
+            <!-- data-estado sirve para darle un color distinto en el CSS (verde, ambar o rojo) -->
+            <span class="estado-tarjeta" [attr.data-estado]="t.estado">{{t.estado}}</span>
+        </div>
+
+        <!-- datos del torneo -->
+        <div class="cuerpo-tarjeta">
+            <span class="plataforma">{{t.plataforma}}</span>
+            <span class="juego-tarjeta">{{t.juego}}</span>
+            <span class="dato">📍 {{t.ciudad}}</span>
+            <span class="dato">🗓 {{t.fecha}}</span>
+            <div class="pie-tarjeta">
+                <span class="precio">{{t.precio_inscripcion}} €</span>
+                <!-- al pulsar, va a la pagina de detalles de este torneo -->
+                <a class="enlace-detalles" (click)="mostrarDetalles(t)">VER DETALLES</a>
+            </div>
+        </div>
+
+    </div>
+} @empty {
+    <!-- @empty se muestra si la lista esta vacia (el buscador no encuentra nada) -->
+    @if( torneos().length > 0 ){
+        <span class="sin-resultados">No hay torneos que coincidan con "{{busqueda()}}".</span>
+    }
+}
+</div>

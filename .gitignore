@@ -1,0 +1,17 @@
+# =====================================================================
+#  .gitignore: lista de archivos y carpetas que git NO debe subir
+# =====================================================================
+
+# claves secretas (contraseña del admin y clave de Stripe). NUNCA a GitHub
+flask_02_admin_torneos/claves.py
+
+# librerias de Angular: pesan muchisimo y se recuperan con "npm install"
+node_modules/
+
+# archivos temporales que genera Angular al compilar
+.angular/
+dist/
+
+# archivos temporales que genera Python
+__pycache__/
+*.pyc

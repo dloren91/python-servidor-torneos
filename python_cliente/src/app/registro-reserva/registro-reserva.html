@@ -1,0 +1,62 @@
+<!-- formulario de reserva -->
+<div class="pagina-reserva">
+
+    <a class="enlace-volver" (click)="volver()">VOLVER</a>
+
+    <div class="formulario-reserva">
+
+        <!-- titulo y a que torneo se apunta -->
+        <span class="eyebrow">Inscripción</span>
+        <p>Introduce tus datos para hacer una reserva</p>
+        <span class="torneo-reserva">{{torneo().juego}} · {{torneo().ciudad}} · {{torneo().fecha}}</span>
+
+
+        <!-- los 8 campos. [(ngModel)] une cada input con un dato de "reserva":
+             lo que escribes se guarda solo en reserva.nombre, reserva.email... -->
+        <div class="campos">
+            <label>nombre <input type="text" [(ngModel)]="reserva.nombre" maxlength="50" placeholder="Ej. Lucía"></label>
+            <label>apellidos <input type="text" [(ngModel)]="reserva.apellidos" maxlength="80" placeholder="Ej. García Pérez"></label>
+            <label>email <input type="email" [(ngModel)]="reserva.email" placeholder="Ej. lucia@correo.com"></label>
+            <label>telefono <input type="tel" [(ngModel)]="reserva.telefono" maxlength="9" placeholder="Ej. 600123456"></label>
+            <label>nick de jugador <input type="text" [(ngModel)]="reserva.nick" maxlength="20" placeholder="Ej. LuGamer_21"></label>
+            <label>equipo <input type="text" [(ngModel)]="reserva.equipo" maxlength="40" placeholder="Ej. Los Invencibles"></label>
+            <label>edad <input type="number" [(ngModel)]="reserva.edad" min="12" max="99" placeholder="Ej. 21"></label>
+            <label>ciudad <input type="text" [(ngModel)]="reserva.ciudad" maxlength="50" placeholder="Ej. Madrid"></label>
+        </div>
+
+        <!-- valoracion con 5 estrellas: al pulsar una, se guarda su numero -->
+        <div class="zona-valoracion">
+            <span class="titulo-valoracion">¿Cuánto te gusta {{torneo().juego}}?</span>
+            <div class="estrellas">
+                @for( n of [1, 2, 3, 4, 5]; track n ){
+                    <!-- la estrella se pinta "activa" (amarilla) si su numero es menor o igual que la valoracion -->
+                    <button type="button" class="estrella" [class.activa]="n <= reserva.valoracion"
+                        (click)="reserva.valoracion = n">&#9733;</button>
+                }
+                <span class="texto-valoracion">
+                    @if( reserva.valoracion > 0 ){ {{reserva.valoracion}} de 5 } @else { Elige de 1 a 5 estrellas }
+                </span>
+            </div>
+        </div>
+
+        <!-- aviso de edad minima (solo si el torneo tiene PEGI) -->
+        @if( torneo().pegi ){
+            <span class="aviso-pegi">Este juego es PEGI {{torneo().pegi}}: tienes que tener al menos {{torneo().pegi}} años para apuntarte.</span>
+        }
+
+                <!-- resumen del pago: precio de la inscripcion -->
+        @if( !esGratis() ){
+            <div class="zona-pago">
+                <span class="importe">Inscripción: <strong>{{torneo().precio_inscripcion}} €</strong></span>
+            </div>
+        }
+
+        <!-- [disabled]: el boton no se puede pulsar mientras se envia -->
+        <button class="boton-reservar" (click)="registrarReserva()" [disabled]="enviando()">
+            @if( enviando() ){ CONECTANDO... }
+            @else if( esGratis() ){ REGISTRAR RESERVA }
+            @else { PAGAR {{torneo().precio_inscripcion}} € Y RESERVAR }
+        </button>
+    </div>
+
+</div>

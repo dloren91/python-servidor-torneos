@@ -1,0 +1,39 @@
+{#
+   login de la administracion  (ruta /login-admin)
+   Formulario con la contraseña del admin. Se envia por POST (asi la
+   contraseña no aparece en la barra de direcciones).
+   Flask le puede mandar: error -> texto si la contraseña esta mal
+#}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Torneos - Entrar</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="pagina-login">
+
+    {# cabecera sin menu: todavia no ha entrado #}
+    <div class="cabecera-admin">
+        ZONA DE ADMINISTRACION DE LA WEB DE TORNEOS
+        <a class="salir-admin" href="/">Volver a la web</a>
+    </div>
+
+    <div class="titulo-seccion">Acceso a Administración</div>
+
+    {% if error %}
+        <div class="error">{{error}}</div>
+    {% endif %}
+
+    <form action="login-admin" method="post" class="formulario-login">
+        <div>
+            <label>contraseña</label>
+            {# autofocus: el cursor aparece ya dentro de la caja #}
+            <input type="password" name="pass" autofocus>
+        </div>
+        <button type="submit">ENTRAR</button>
+    </form>
+
+</body>
+</html>

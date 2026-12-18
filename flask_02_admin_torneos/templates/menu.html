@@ -1,0 +1,17 @@
+{#
+   menu de la administracion
+   Se incluye en todas las paginas del admin con {% include "menu.html" %}
+   request.path es la direccion actual (ej. /listar-torneos). Si contiene
+   "torneo" o "reserva", ese enlace se marca con la clase "activo"
+   para que se vea en que seccion estamos.
+   "Salir de Administracion" va a /salir-admin, que cierra la sesion
+   del admin y vuelve a la parte publica.
+#}
+<div class="cabecera-admin">
+    ZONA DE ADMINISTRACION DE LA WEB DE TORNEOS
+    <a class="salir-admin" href="/salir-admin">Salir de Administracion</a>
+</div>
+<div class="menu-admin">
+    <a href="listar-torneos" {% if 'torneo' in request.path %}class="activo"{% endif %}>Gestionar Torneos</a> &nbsp;&nbsp;&nbsp;
+    <a href="listar-reservas" {% if 'reserva' in request.path %}class="activo"{% endif %}>Gestionar Reservas</a> &nbsp;&nbsp;&nbsp;
+</div>

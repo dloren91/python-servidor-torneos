@@ -1,0 +1,45 @@
+{#
+   listado de torneos  (ruta /listar-torneos)
+   Flask le manda: data -> la lista de torneos
+#}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Torneos</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+
+    {% include "menu.html" %}
+
+    <div class="menu-admin">
+        <a href="registrar-torneo">registrar nuevo torneo</a>
+    </div>
+    <div class="titulo-seccion">Listado de torneos:</div>
+
+    {# una tarjeta por cada torneo #}
+    {% for t in data %}
+        <div class="torneo">
+            {# si la portada no existe (onerror), se pone la imagen por defecto #}
+            <img src="/static/imagenes/{{t.id}}.jpg" onerror="this.src='/static/imagen_por_defecto/sin_imagen.jpg'" /><br>
+            Juego: {{t.juego}} <br>
+            Plataforma: {{t.plataforma}} <br>
+            Ciudad: {{t.ciudad}} <br>
+            {# "|fecha" es el filtro de flask_app.py que pone la fecha como 22/05/2027 #}
+            Fecha: {{t.fecha|fecha}} <br>
+            Inscripción: {{t.precio_inscripcion}} euros <br>
+            Estado: <span class="badge-estado {{t.estado|lower}}">{{t.estado}}</span> <br>
+            {# botones de editar y borrar. Borrar pide confirmacion antes (confirm) #}
+            <div class="acciones">
+                <a href="listar-reservas?id_torneo={{t.id}}">ver reservas</a>
+                <a href="editar-torneo?id={{t.id}}">editar</a>
+                <a class="borrar" href="borrar-torneo?id={{t.id}}"
+                   onclick="return confirm('¿Seguro que quieres borrar el torneo de {{t.juego}}? Se borrarán también sus reservas e imágenes')">borrar</a>
+            </div>
+        </div>
+    {% endfor %}
+
+</body>
+</html>

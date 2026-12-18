@@ -1,0 +1,68 @@
+/*
+   estilos del marco de la web (cabecera, boton de admin y pie)
+*/
+
+/* el propio componente: columna que ocupa como minimo toda la pantalla, asi el pie queda abajo */
+:host{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+/* cabecera: "sticky" hace que se quede pegada arriba al hacer scroll; backdrop-filter difumina lo que pasa por detras */
+.titulo{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 40px;
+    background: rgba(11, 12, 21, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borde);
+    font-family: var(--fuente-titulos);
+    font-size: 1.15em;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: var(--texto);
+}
+/* logotipo: un rombo con el degradado de la marca */
+/* logotipo: un cuadrado girado 45 grados (rombo) con el degradado de la marca */
+.titulo::before{
+    content: "";
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, var(--acento), var(--acento-2));
+    box-shadow: 0 0 16px rgba(124, 92, 255, 0.6);
+}
+/* boton "Acceso a Administracion": fijo arriba a la derecha */
+.enlace-admin{
+    position: fixed;
+    top: 15px;
+    right: 40px;
+    z-index: 11;
+    padding: 7px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    color: var(--texto-suave);
+    font-size: 0.82em;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+}
+/* al pasar el raton, se ilumina el borde */
+.enlace-admin:hover{
+    border-color: var(--acento);
+    color: var(--texto);
+}
+/* pie de pagina: margin-top auto lo empuja hasta abajo del todo */
+.pie{
+    margin-top: auto;
+    padding: 28px 40px;
+    border-top: 1px solid var(--borde);
+    color: var(--texto-suave);
+    font-size: 0.82em;
+    text-align: center;
+}

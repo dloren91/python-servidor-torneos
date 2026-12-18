@@ -1,0 +1,116 @@
+{#
+   formulario para crear un torneo  (ruta /registrar-torneo)
+   Al enviarlo va a /guardar-nuevo-torneo (POST).
+   Flask le manda (solo si hubo un error):
+     error -> el texto del error
+     t     -> lo que se habia escrito, para no tener que escribirlo otra vez
+   enctype="multipart/form-data" es OBLIGATORIO para poder subir archivos (imagenes)
+#}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Torneos</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+
+<body>
+
+    {% include "menu.html" %}
+    {# si no hay datos previos (primera vez), t es un diccionario vacio para que no de error #}
+    {% set t = t or {} %}
+
+    <div class="titulo-seccion">Registrar nuevo torneo</div>
+
+    {% if error %}
+    <div class="error"> 
+        {{error}}
+    </div>
+    {% endif %}
+
+    <form action="/guardar-nuevo-torneo" method="POST" enctype="multipart/form-data" >
+        
+        <div>
+            <label for="portada">Portada *</label>
+            <input type="file" id="portada" name="portada" accept="image/*">
+        </div>
+
+        <div>
+            <label for="imagenes">Más imágenes para el carrusel (puedes elegir varias)</label>
+            <input type="file" id="imagenes" name="imagenes" accept="image/*" multiple>
+        </div>
+        
+        <div>
+            <label for="juego">Juego *</label>
+            <input type="text" id="juego" name="juego" required placeholder="Ej. Rocket League" value="{{t.juego or ''}}">
+        </div>
+
+        <div>
+            <label for="plataforma">Plataforma *</label>
+            <input type="text" id="plataforma" name="plataforma" required placeholder="Ej. PC" value="{{t.plataforma or ''}}">
+        </div>
+
+        <div>
+            <label for="ciudad">Ciudad *</label>
+            <input type="text" id="ciudad" name="ciudad" required placeholder="Ej. Madrid" value="{{t.ciudad or ''}}">
+        </div>
+
+        <div>
+            <label for="fecha">Fecha y hora *</label>
+            <!-- datetime-local envía 'YYYY-MM-DDTHH:MM', fácil de adaptar en el backend a 'YYYY-MM-DD HH:MM' -->
+            <input type="datetime-local" id="fecha" name="fecha" required value="{{t.fecha or ''}}">
+        </div>
+
+        <div>
+            <label for="precio_inscripcion">Precio de inscripción (€) *</label>
+            <input type="number" id="precio_inscripcion" name="precio_inscripcion" step="0.01" min="0" required placeholder="Ej. 10.00" value="{{t.precio_inscripcion or ''}}">
+        </div>
+
+        <div>
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado">
+                {% for e in ["Abierto", "Completo", "Cancelado"] %}
+                <option value="{{e}}" {% if t.estado == e %}selected{% endif %}>{{e}}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {# ficha del juego #}
+        <div>
+            <label for="genero">Género *</label>
+            <input type="text" id="genero" name="genero" required placeholder="Ej. Shooter táctico" value="{{t.genero or ''}}">
+        </div>
+
+        <div>
+            <label for="modo">Modo de juego *</label>
+            <input type="text" id="modo" name="modo" required placeholder="Ej. Equipos de 5 contra 5" value="{{t.modo or ''}}">
+        </div>
+
+        <div>
+            <label for="desarrolladora">Desarrolladora *</label>
+            <input type="text" id="desarrolladora" name="desarrolladora" required placeholder="Ej. Riot Games" value="{{t.desarrolladora or ''}}">
+        </div>
+
+        <div>
+            <label for="pegi">Edad recomendada (PEGI) *</label>
+            <select id="pegi" name="pegi">
+                {% for p in ["3", "7", "12", "16", "18"] %}
+                <option value="{{p}}" {% if t.pegi|string == p %}selected{% endif %}>PEGI {{p}}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="notas">Notas</label>
+            <textarea id="notas" name="notas" rows="4" maxlength="200"
+                placeholder="Formato del torneo, tamaño de los equipos, premios, etc.">{{t.notas or ''}}</textarea>
+        </div>
+
+        <button type="submit">Guardar torneo</button>
+    </form>
+
+</body>
+
+</html>

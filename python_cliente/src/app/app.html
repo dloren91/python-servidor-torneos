@@ -1,0 +1,14 @@
+<!-- marco de la web: cabecera + pagina actual + pie -->
+
+<!-- boton para ir a la zona de administracion (la hace Flask).
+     La direccion la decide el servicio: puerto 5000 en local, /admin en el hosting -->
+<a class="enlace-admin" [href]="servicioTorneos.urlAdmin">Acceso a Administracion</a>
+
+<!-- cabecera con el nombre de la web -->
+<div class="titulo">Apúntate a un Torneo</div>
+
+<!-- aqui dentro Angular pinta la pagina que toque (listado, detalles o reserva) -->
+<router-outlet></router-outlet>
+
+<!-- pie de pagina -->
+<div class="pie">Apúntate a un Torneo · Proyecto DAW · Cliente Servidor</div>

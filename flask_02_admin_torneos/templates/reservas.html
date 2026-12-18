@@ -1,0 +1,56 @@
+{#
+   listado de reservas  (ruta /listar-reservas)
+   Flask le manda: reservas -> la lista de reservas con el juego y la fecha de su torneo
+                   torneo   -> el torneo, si venimos del enlace "ver reservas"
+                               de un torneo (si no, vale None y se ven todas)
+#}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Torneos</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    
+    {% include "menu.html" %}
+
+    {# |length cuenta cuantas reservas hay en la lista #}
+    {% if torneo %}
+        <div class="titulo-seccion">Reservas de {{torneo.juego}} ({{reservas|length}}):</div>
+        <div class="texto-admin"><a href="listar-reservas">&larr; ver las reservas de todos los torneos</a></div>
+    {% else %}
+        <div class="titulo-seccion">Listado de reservas ({{reservas|length}}):</div>
+    {% endif %}
+
+    {% for r in reservas %}
+        <div class="reserva">
+            nombre: {{r.nombre}} <br>
+            apellidos: {{r.apellidos}} <br>
+            email: {{r.email}} <br>
+            telefono: {{r.telefono}} <br>
+            nick: {{r.nick or ""}} <br>
+            equipo: {{r.equipo or ""}} <br>
+            edad: {{r.edad or ""}} <br>
+            ciudad: {{r.ciudad or ""}} <br>
+            {# "★" * 4 repite la estrella 4 veces: ★★★★ #}
+            valoración: {% if r.valoracion %}{{ "★" * r.valoracion }}{{ "☆" * (5 - r.valoracion) }}{% endif %} <br>
+            juego: {{r.juego}} <br>
+            fecha: {{r.fecha[:16]}} <br>
+            {# pago: "Pagado" en verde o "Pendiente" en ambar (si salio de Stripe sin pagar) #}
+            pago: <span class="badge-estado {{ 'abierto' if r.estado_pago == 'Pagado' else 'completo' }}">{{r.estado_pago}}</span>
+            {% if r.importe %} {{r.importe}} €{% endif %} <br>
+            <div class="acciones">
+                <a href="editar-reserva?id={{r.id}}">editar</a>
+                <a class="borrar" href="borrar-reserva?id={{r.id}}"
+                   onclick="return confirm('¿Seguro que quieres borrar la reserva de {{r.nombre}}?')">borrar</a>
+            </div>
+        </div>
+    {# {% else %} dentro de un for: se muestra si la lista esta vacia #}
+    {% else %}
+        <div class="texto-admin">Todavía no hay reservas.</div>
+    {% endfor %}
+
+</body>
+</html>
